@@ -1,0 +1,9 @@
+@extends('layouts.admin')
+@section('title','Customer Feedback') @section('heading','Customer Feedback')
+@section('header-actions')
+<form class="flex gap-2"><input name="search" value="{{ request('search') }}" placeholder="Search" class="h-11 w-64 rounded-full border border-black/40 px-5"><button class="rounded-full border border-black/40 px-4 font-mono text-xs">Search</button></form>
+@endsection
+@section('content')
+<div class="mb-5 flex items-center justify-between"><div class="flex items-center gap-3"><h2 class="text-2xl font-bold">Customer Feedback</h2><span class="grid h-7 min-w-7 place-items-center rounded-full bg-[#EF5A4F] px-2 font-mono text-xs text-white">{{ $unreadCount }}</span></div><form class="flex rounded-full border border-black/40 p-1">@foreach([7=>'7d',30=>'30d',90=>'90d'] as $days=>$label)<button name="range" value="{{ $days }}" class="rounded-full px-4 py-1 font-mono text-xs {{ (int)request('range',30)===$days?'bg-black text-white':'' }}">{{ $label }}</button>@endforeach</form></div>
+<div class="space-y-3">@forelse($messages as $message)<form method="POST" action="{{ route('admin.reports.read',$message) }}" class="block">@csrf @method('PATCH')<button class="w-full rounded-xl bg-[#E5E5E5] p-5 text-left"><div class="flex items-start justify-between"><div class="flex items-center gap-3"><span class="font-mono text-xs font-bold">New feedback from Customer {{ $message->name }}</span>@if(!$message->is_read)<span class="h-2.5 w-2.5 rounded-full bg-[#EF5A4F]"></span>@endif</div><span class="font-mono text-[10px] text-black/50">{{ $message->created_at->diffForHumans(short:true) }}</span></div><p class="mt-4 max-w-3xl text-sm">{{ $message->message }}</p><p class="mt-3 font-mono text-[10px] text-black/50">{{ $message->email }} · {{ $message->phone }}</p></button></form>@empty<p class="rounded-xl bg-[#E5E5E5] p-10 text-center text-sm text-black/50">No customer feedback.</p>@endforelse</div>
+@endsection
