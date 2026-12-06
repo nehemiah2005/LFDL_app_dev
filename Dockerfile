@@ -8,7 +8,11 @@ COPY . .
 RUN npm run build
 
 FROM dunglas/frankenphp:1-php8.4-bookworm AS base
-RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && printf "\nupload_max_filesize=4M\npost_max_size=5M\n" >> "$PHP_INI_DIR/php.ini" \
     && install-php-extensions intl zip pdo_mysql redis
 
 WORKDIR /app
@@ -46,6 +50,7 @@ ENV PORT=80 \
     APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
+    MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt \
     SESSION_DRIVER=redis \
     CACHE_STORE=redis \
     QUEUE_CONNECTION=sync

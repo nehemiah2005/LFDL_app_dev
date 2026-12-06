@@ -1,44 +1,38 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="profile-page-title">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
-
-    <div class="dashboard-content">
-        <header class="dashboard-topbar">
+    <div class="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+        <header class="mb-8 flex flex-col gap-6 border-b border-lfdl-border pb-7 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="dashboard-kicker">Account</p>
-                <h1>Profile settings</h1>
+                <p class="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-lfdl-muted">
+                    ACCOUNT / SETTINGS
+                </p>
+                <h1 class="font-display text-3xl leading-tight tracking-tight text-lfdl-white sm:text-4xl">
+                    PROFILE
+                </h1>
+                <p class="mt-3 max-w-xl font-sans text-sm leading-relaxed text-lfdl-muted">
+                    Manage your personal information, sign-in security, and account preferences.
+                </p>
             </div>
-            <div class="dashboard-user-chip"><span>{{ auth()->user()->name }}</span><span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span></div>
+
+            <div class="border-l-2 border-lfdl-white pl-4 sm:min-w-56">
+                <p class="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-lfdl-muted">
+                    Signed in as
+                </p>
+                <p class="mt-1 break-all font-mono text-xs text-lfdl-white">{{ auth()->user()->email }}</p>
+            </div>
         </header>
 
-        <div class="profile-page">
-            <div class="profile-page-header">
-                <p class="dashboard-kicker">Your details</p>
-                <h1>Keep your account current.</h1>
-                <p>Update your LFDL account details and security settings.</p>
-            </div>
-            <div class="profile-sections">
-                <div class="profile-panel">
-                    <div class="profile-form-wrap">
-                        @include('profile.partials.update-profile-information-form')
-                    </div>
-                </div>
+        <div class="grid gap-5 lg:grid-cols-2">
+            <section class="border border-lfdl-border bg-lfdl-surface p-5 sm:p-7">
+                @include('profile.partials.update-profile-information-form')
+            </section>
 
-                <div class="profile-panel">
-                    <div class="profile-form-wrap">
-                        @include('profile.partials.update-password-form')
-                    </div>
-                </div>
+            <section class="border border-lfdl-border bg-lfdl-surface p-5 sm:p-7">
+                @include('profile.partials.update-password-form')
+            </section>
 
-                <div class="profile-panel profile-danger-panel">
-                    <div class="profile-form-wrap">
-                        @include('profile.partials.delete-user-form')
-                    </div>
-                </div>
-            </div>
+            <section class="border border-red-900/80 bg-red-950/10 p-5 sm:p-7 lg:col-span-2">
+                @include('profile.partials.delete-user-form')
+            </section>
         </div>
     </div>
 </x-app-layout>

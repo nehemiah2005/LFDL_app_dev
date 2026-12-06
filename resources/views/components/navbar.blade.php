@@ -30,6 +30,9 @@
                         ACCOUNT
                     </a>
                 @endif
+                <a href="{{ route('profile.edit') }}" class="hover:text-lfdl-muted transition">
+                    PROFILE
+                </a>
             @else
                 <a href="{{ route('login') }}" class="hover:text-lfdl-muted transition">SIGN IN</a>
             @endauth
@@ -68,6 +71,7 @@
                 @else
                     <a href="{{ url('/account') }}" class="px-4 py-4 hover:bg-lfdl-white hover:text-lfdl-black">ACCOUNT</a>
                 @endif
+                <a href="{{ route('profile.edit') }}" class="px-4 py-4 hover:bg-lfdl-white hover:text-lfdl-black">PROFILE</a>
             @else
                 <a href="{{ route('login') }}" class="px-4 py-4 hover:bg-lfdl-white hover:text-lfdl-black">SIGN IN</a>
             @endauth

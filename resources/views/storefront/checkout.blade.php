@@ -252,7 +252,7 @@
                                        accept="image/jpeg,image/png,image/webp"
                                        :required="paymentMethod === 'GCASH'"
                                        class="mt-2 block w-full text-[11px] file:mr-3 file:border file:border-lfdl-black file:bg-transparent file:px-3 file:py-2 file:font-mono file:text-[10px]">
-                                <p class="mt-2 text-[10px]">JPG, PNG, or WebP; maximum 5 MB. Your payment will remain pending until an admin verifies the receipt.</p>
+                                <p class="mt-2 text-[10px]">JPG, PNG, or WebP; maximum 4 MB. Your payment will remain pending until an admin verifies the receipt.</p>
                             </div>
                         </div>
                     </div>

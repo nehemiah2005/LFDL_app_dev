@@ -21,6 +21,14 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## School testing deployment
+
+For the school test environment, deployment requirements, database setup, and notes for a class of up to 50 concurrent users, see [docs/school-testing.md](docs/school-testing.md).
+
+## Vercel deployment
+
+For the Vercel container setup with TiDB, Redis, and durable AWS S3 uploads, see [docs/vercel-deployment.md](docs/vercel-deployment.md).
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.

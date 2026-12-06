@@ -17,7 +17,7 @@
     <x-navbar />
 
     <main class="flex-1 w-full">
-        @yield('content')
+        @yield('content', $slot ?? '')
     </main>
 
     <x-footer />

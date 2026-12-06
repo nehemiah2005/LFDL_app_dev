@@ -68,6 +68,46 @@
     outline-offset: 3px;
   }
 
+  .password-strength-meter {
+    height: 0.25rem;
+    overflow: hidden;
+    background: var(--color-lfdl-border);
+  }
+
+  .password-strength-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    transition: width 150ms ease, background-color 150ms ease;
+  }
+
+  .password-strength[data-strength="weak"] [data-strength-label] {
+    color: #f87171;
+  }
+
+  .password-strength[data-strength="weak"] + .password-strength-meter .password-strength-fill {
+    width: 33.333%;
+    background: #ef4444;
+  }
+
+  .password-strength[data-strength="average"] [data-strength-label] {
+    color: #facc15;
+  }
+
+  .password-strength[data-strength="average"] + .password-strength-meter .password-strength-fill {
+    width: 66.667%;
+    background: #eab308;
+  }
+
+  .password-strength[data-strength="strong"] [data-strength-label] {
+    color: #4ade80;
+  }
+
+  .password-strength[data-strength="strong"] + .password-strength-meter .password-strength-fill {
+    width: 100%;
+    background: #22c55e;
+  }
+
   .birthday-tiles {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

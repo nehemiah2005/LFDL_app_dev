@@ -185,10 +185,26 @@ class AdminController extends Controller
         $totalOrders = Order::count();
         $totalCustomers = Account::where('role', 'USER')->count();
         $pendingDelivery = Order::whereIn('order_status', ['PENDING', 'PROCESSING', 'SHIPPED', 'PREPARING'])->count();
-        $pendingOrdersCount = Order::where('order_status', 'PENDING')->count();
-        $pendingOrders = Order::with('customer')
-            ->where('order_status', 'PENDING')
+        $orderStatuses = Order::query()
+            ->select('order_status', DB::raw('COUNT(*) as total'))
+            ->groupBy('order_status')
+            ->orderBy('order_status')
+            ->get();
+        $paymentStatuses = Payment::query()
+            ->select('payment_status', DB::raw('COUNT(*) as total'))
+            ->groupBy('payment_status')
+            ->orderBy('payment_status')
+            ->get();
+        $pendingPaymentsCount = Payment::where('payment_status', 'PENDING')->count();
+        $pendingGcashCount = Payment::where('payment_method', 'GCASH')
+            ->where('payment_status', 'PENDING')
+            ->count();
+        $recentOrders = Order::with(['customer', 'payment'])
             ->latest('order_date')
+            ->limit(8)
+            ->get();
+        $recentCustomers = Account::where('role', 'USER')
+            ->latest('created_at')
             ->limit(5)
             ->get();
         $lowStockVariantsCount = ProductVariant::where('stock_quantity', '<=', 10)->count();
@@ -206,7 +222,21 @@ class AdminController extends Controller
             ->limit(5)
             ->get();
 
-        return view('admin.dashboard', compact('totalRevenue', 'totalOrders', 'totalCustomers', 'pendingDelivery', 'pendingOrdersCount', 'pendingOrders', 'lowStockVariantsCount', 'lowStockVariants', 'topSelling'));
+        return view('admin.dashboard', compact(
+            'totalRevenue',
+            'totalOrders',
+            'totalCustomers',
+            'pendingDelivery',
+            'orderStatuses',
+            'paymentStatuses',
+            'pendingPaymentsCount',
+            'pendingGcashCount',
+            'recentOrders',
+            'recentCustomers',
+            'lowStockVariantsCount',
+            'lowStockVariants',
+            'topSelling',
+        ));
     }
 
     public function analytics(Request $request): View
@@ -357,10 +387,10 @@ class AdminController extends Controller
                     ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', "%{$search}%"));
             })
             ->when($status && $status !== 'ANY', fn ($q) => $q->where('order_status', $status))
-            ->latest('order_date')->get();
-        $selected = $orders->first();
+            ->latest('order_date')->paginate(20)->withQueryString();
+        $selected = $orders->getCollection()->first();
         if ($request->query('order')) {
-            $selected = $orders->firstWhere('order_id', (int) $request->query('order')) ?? $selected;
+            $selected = $orders->getCollection()->firstWhere('order_id', (int) $request->query('order')) ?? $selected;
         }
         return view('admin.orders', compact('orders', 'selected'));
     }

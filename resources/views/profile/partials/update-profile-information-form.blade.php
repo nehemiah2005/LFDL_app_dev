@@ -1,10 +1,13 @@
 <section>
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Profile Information') }}
+    <header class="mb-6">
+        <p class="mb-2 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-lfdl-muted">
+            {{ __('01 / Personal details') }}
+        </p>
+        <h2 class="font-display text-lg tracking-wide text-lfdl-white">
+            {{ __('Profile information') }}
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
+        <p class="mt-2 font-sans text-sm leading-relaxed text-lfdl-muted">
             {{ __("Update your account's profile information and email address.") }}
         </p>
     </header>
@@ -13,33 +16,41 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">
+    <form method="post" action="{{ route('profile.update') }}" class="space-y-5">
         @csrf
         @method('patch')
 
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
-            <x-input-error class="mt-2" :messages="$errors->get('name')" />
+            <label for="name" class="block font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-lfdl-muted">
+                {{ __('Name') }}
+            </label>
+            <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}"
+                   required autofocus autocomplete="name"
+                   class="mt-2 block w-full border border-lfdl-border bg-lfdl-black px-3 py-3 font-mono text-sm text-lfdl-white focus:border-lfdl-white focus:outline-none focus:ring-0">
+            <x-input-error class="mt-2 !text-red-300" :messages="$errors->get('name')" />
         </div>
 
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
-            <x-input-error class="mt-2" :messages="$errors->get('email')" />
+            <label for="email" class="block font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-lfdl-muted">
+                {{ __('Email address') }}
+            </label>
+            <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}"
+                   required autocomplete="username"
+                   class="mt-2 block w-full border border-lfdl-border bg-lfdl-black px-3 py-3 font-mono text-sm text-lfdl-white focus:border-lfdl-white focus:outline-none focus:ring-0">
+            <x-input-error class="mt-2 !text-red-300" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
                 <div>
-                    <p class="text-sm mt-2 text-gray-800">
+                    <p class="mt-3 font-sans text-sm text-lfdl-muted">
                         {{ __('Your email address is unverified.') }}
 
-                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <button form="send-verification" class="ml-1 font-mono text-xs text-lfdl-white underline underline-offset-4 hover:text-lfdl-muted focus:outline-none focus:ring-2 focus:ring-lfdl-white">
                             {{ __('Click here to re-send the verification email.') }}
                         </button>
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
-                        <p class="mt-2 font-medium text-sm text-green-600">
+                        <p class="mt-2 font-mono text-xs text-green-400">
                             {{ __('A new verification link has been sent to your email address.') }}
                         </p>
                     @endif
@@ -48,7 +59,10 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <button type="submit"
+                    class="inline-flex items-center justify-center border border-lfdl-white px-5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-lfdl-white transition hover:bg-lfdl-white hover:text-lfdl-black focus:outline-none focus:ring-2 focus:ring-lfdl-white focus:ring-offset-2 focus:ring-offset-lfdl-surface">
+                {{ __('Save changes') }}
+            </button>
 
             @if (session('status') === 'profile-updated')
                 <p
@@ -56,7 +70,7 @@
                     x-show="show"
                     x-transition
                     x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-gray-600"
+                    class="font-mono text-xs uppercase tracking-wide text-green-400"
                 >{{ __('Saved.') }}</p>
             @endif
         </div>

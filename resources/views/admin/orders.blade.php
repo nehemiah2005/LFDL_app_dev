@@ -21,8 +21,11 @@ $orderJson = $orders->map(fn($o)=>[
 <div class="grid grid-cols-[1fr_1.2fr_.8fr_.8fr_.8fr] bg-[#EBEBEB] px-4 py-3 font-mono text-[10px]"><span>ORDER</span><span>CUSTOMER</span><span>STATUS</span><span>TOTAL</span><span>DATE</span></div>
 @foreach($orders as $order)<button type="button" @click="selected=orders.find(o=>o.order_id==={{ $order->order_id }})" class="grid w-full grid-cols-[1fr_1.2fr_.8fr_.8fr_.8fr] items-center border-t border-black/10 px-4 py-4 text-left hover:bg-[#F5F5F5]"><span class="font-mono text-xs">#{{ $order->order_id }}</span><span class="text-xs">{{ $order->customer->name ?? '—' }}</span><span class="w-fit rounded-full bg-[#EBEBEB] px-2 py-1 font-mono text-[9px]">{{ $order->order_status }}</span><span class="font-mono text-xs">₱{{ number_format((float)$order->total_amount,2) }}</span><span class="font-mono text-[10px]">{{ optional($order->order_date)->format('M j') }}</span></button>@endforeach
 </div>
+@if($orders->hasPages())
+    <div class="mt-4">{{ $orders->links() }}</div>
+@endif
 </div>
-<aside x-show="selected" class="min-h-[680px] rounded-2xl bg-lfdl-black p-6 text-white">
+<aside x-show="selected" class="min-h-170 rounded-2xl bg-lfdl-black p-6 text-white">
 <template x-if="selected">
 <div>
 <p class="font-mono text-xs text-white/50">ORDER</p><h2 class="mt-2 text-2xl font-bold">#<span x-text="selected.order_id"></span></h2>

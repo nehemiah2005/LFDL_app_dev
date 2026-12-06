@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use RuntimeException;
 use Throwable;
 
 class OrderController extends Controller
@@ -74,6 +75,8 @@ class OrderController extends Controller
 
     public function placeOrder(Request $request): RedirectResponse
     {
+        $account = $request->user();
+
         $validated = $request->validate([
             'address_id' => ['nullable', 'integer', 'exists:address,address_id'],
             'recipient_name' => ['required_without:address_id', 'nullable', 'string', 'max:150'],
@@ -84,10 +87,8 @@ class OrderController extends Controller
             'barangay' => ['required_without:address_id', 'nullable', 'string', 'max:100'],
             'postal_code' => ['nullable', 'string', 'max:20'],
             'payment_method' => ['required', 'in:COD,GCASH'],
-            'gcash_receipt' => ['exclude_unless:payment_method,GCASH', 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'gcash_receipt' => ['exclude_unless:payment_method,GCASH', 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
-
-        $account = $request->user();
 
         $cart = Cart::with('items.variant.product')
             ->where('account_id', $account->account_id)
@@ -102,7 +103,7 @@ class OrderController extends Controller
         if ($validated['payment_method'] === 'GCASH') {
             $receiptPath = $request->file('gcash_receipt')->store('payments/gcash', $receiptDisk);
             if ($receiptPath === false) {
-                throw new \RuntimeException('Unable to store the GCash payment receipt.');
+                throw new RuntimeException('Unable to store the GCash payment receipt.');
             }
         }
 
@@ -213,14 +214,18 @@ class OrderController extends Controller
                 return $order;
             });
         } catch (Throwable $exception) {
-            if ($receiptPath !== null) {
-                Storage::disk($receiptDisk)->delete($receiptPath);
-            }
-
+            $this->deleteReceipt($receiptDisk, $receiptPath);
             throw $exception;
         }
 
         return redirect()->route('orders.confirmation', $order->order_id);
+    }
+
+    private function deleteReceipt(string $disk, ?string $path): void
+    {
+        if ($path !== null) {
+            Storage::disk($disk)->delete($path);
+        }
     }
 
     // Function to show the order confirmation page

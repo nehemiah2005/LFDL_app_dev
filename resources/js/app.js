@@ -260,39 +260,77 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.toggle-password').forEach(function (toggle) {
         const input = toggle.previousElementSibling;
 
+        if (!input) {
+            return;
+        }
+
         toggle.addEventListener('click', function () {
             const isHidden = input.type === 'password';
             input.type = isHidden ? 'text' : 'password';
-            toggle.textContent = isHidden ? 'Hide' : 'Show';
-            toggle.setAttribute('aria-label', `${isHidden ? 'Hide' : 'Show'} password`);
+            toggle.setAttribute('aria-pressed', String(isHidden));
+
+            const passwordLabel = input.id === 'password_confirmation' || input.id === 'confirm_password'
+                ? 'confirm password'
+                : 'password';
+
+            toggle.setAttribute('aria-label', `${isHidden ? 'Hide' : 'Show'} ${passwordLabel}`);
+
+            const openEye = toggle.querySelector('[data-eye-open]');
+            const closedEye = toggle.querySelector('[data-eye-closed]');
+
+            if (openEye && closedEye) {
+                openEye.hidden = !isHidden;
+                closedEye.hidden = isHidden;
+            } else {
+                toggle.textContent = isHidden ? 'Hide' : 'Show';
+            }
         });
     });
 
     const password = document.getElementById('password');
     const checklist = document.querySelector('.password-requirements');
+    const strengthIndicator = document.getElementById('password-strength');
 
     if (password && checklist) {
         const passwordRules = [
-            { key: 'length', test: value => value.length >= 8 },
+            { key: 'length', test: value => value.length >= 8 && value.length <= 16 },
             { key: 'uppercase', test: value => /[A-Z]/.test(value) },
             { key: 'lowercase', test: value => /[a-z]/.test(value) },
             { key: 'number', test: value => /\d/.test(value) },
-            { key: 'special', test: value => /[^A-Za-z0-9]/.test(value) }
+            { key: 'special', test: value => /[^A-Za-z0-9\s]/.test(value) }
         ];
 
         function updatePasswordChecklist(value) {
+            let passedCount = 0;
+
             passwordRules.forEach(rule => {
                 const item = checklist.querySelector(`[data-rule="${rule.key}"]`);
                 const passed = rule.test(value);
 
-                item.classList.toggle('valid', passed);
+                passedCount += Number(passed);
+                item.classList.toggle('text-green-400', passed);
+                item.classList.toggle('text-lfdl-muted', !passed);
                 item.querySelector('.status-icon').textContent = passed ? '\u2713' : '\u2715';
             });
+
+            const strength = passedCount === passwordRules.length
+                ? 'strong'
+                : passedCount >= 3
+                    ? 'average'
+                    : 'weak';
+
+            if (strengthIndicator) {
+                strengthIndicator.dataset.strength = strength;
+                strengthIndicator.querySelector('[data-strength-label]').textContent =
+                    strength.charAt(0).toUpperCase() + strength.slice(1);
+            }
         }
 
         password.addEventListener('input', function () {
             updatePasswordChecklist(password.value);
         });
+
+        updatePasswordChecklist(password.value);
     }
 });
 
