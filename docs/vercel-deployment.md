@@ -89,8 +89,8 @@ The default filesystem is local, which is not durable across Vercel container in
 | `FILESYSTEM_DISK` | `s3` |
 | `UPLOADS_DISK` | `s3` |
 | `PRIVATE_UPLOADS_DISK` | `private_s3` |
-| `AWS_ACCESS_KEY_ID` | AWS access key with access to both buckets |
-| `AWS_SECRET_ACCESS_KEY` | AWS secret access key |
+| `LFDL_AWS_ACCESS_KEY_ID` | AWS access key ID with access to both buckets |
+| `LFDL_AWS_SECRET_ACCESS_KEY` | Matching AWS secret access key |
 | `AWS_DEFAULT_REGION` | AWS region containing the buckets |
 | `AWS_BUCKET` | Public images bucket |
 | `AWS_PRIVATE_BUCKET` | Private payment receipts bucket |
@@ -99,6 +99,8 @@ The default filesystem is local, which is not durable across Vercel container in
 | `AWS_USE_PATH_STYLE_ENDPOINT` | `false` |
 
 Leave `AWS_ENDPOINT` unset for AWS S3. The public bucket must serve its objects at `AWS_URL`; the private receipts bucket must not permit anonymous reads. Give the app key permission to write, read, and delete objects in both buckets.
+
+The filesystem configuration prefers the `LFDL_AWS_*` credential variables and falls back to `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` for local environments.
 
 ### Email
 
