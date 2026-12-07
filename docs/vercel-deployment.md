@@ -21,6 +21,8 @@ Import [`schema.sql`](schema.sql) into the new, empty TiDB database. It defines 
 
 Use the TiDB Cloud SQL editor/import workflow or a MySQL-compatible client with TiDB's TLS CA certificate. Confirm that the tables from the schema exist before deploying. Do not run `php artisan migrate:fresh`; the Laravel starter migrations do not define this application's core schema.
 
+The schema creates the category table but does not insert category rows. Run [`seed_categories.sql`](seed_categories.sql) in the TiDB SQL editor after importing the schema. It is safe to run again if categories already exist. Without these rows, the admin product form and storefront category filters will have no categories to display.
+
 ## 3. Generate an application key
 
 From the repository root, generate a fresh key locally:

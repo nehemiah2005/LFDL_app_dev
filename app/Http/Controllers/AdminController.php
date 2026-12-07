@@ -17,7 +17,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -598,16 +597,6 @@ class AdminController extends Controller
     ]);
 
     $disk = config('filesystems.uploads');
-    $diskConfig = config("filesystems.disks.{$disk}", []);
-
-    Log::info('Community image upload storage configuration', [
-        'disk' => $disk,
-        'key_configured' => filled($diskConfig['key'] ?? null),
-        'secret_configured' => filled($diskConfig['secret'] ?? null),
-        'bucket_configured' => filled($diskConfig['bucket'] ?? null),
-        'region_configured' => filled($diskConfig['region'] ?? null),
-    ]);
-
     $path = $request->file('image')->store('community', $disk);
 
     \App\Models\CommunityPost::create([
