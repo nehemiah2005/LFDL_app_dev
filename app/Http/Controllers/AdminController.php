@@ -17,6 +17,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -350,8 +351,17 @@ class AdminController extends Controller
 
     public function destroyProduct(Product $product): RedirectResponse
     {
-        if ($product->image) Storage::disk(config('filesystems.uploads'))->delete($product->image);
+        if ($product->variants()->whereHas('orderItems')->exists()) {
+            return back()->with('status', 'This product has order history and cannot be deleted. Set its status to UNAVAILABLE instead.');
+        }
+
+        $image = $product->image;
         $product->delete();
+
+        if ($image) {
+            Storage::disk(config('filesystems.uploads'))->delete($image);
+        }
+
         return back()->with('status', 'Product removed.');
     }
 
@@ -587,7 +597,18 @@ class AdminController extends Controller
         'caption' => ['required', 'string', 'max:2000'],
     ]);
 
-    $path = $request->file('image')->store('community', config('filesystems.uploads'));
+    $disk = config('filesystems.uploads');
+    $diskConfig = config("filesystems.disks.{$disk}", []);
+
+    Log::info('Community image upload storage configuration', [
+        'disk' => $disk,
+        'key_configured' => filled($diskConfig['key'] ?? null),
+        'secret_configured' => filled($diskConfig['secret'] ?? null),
+        'bucket_configured' => filled($diskConfig['bucket'] ?? null),
+        'region_configured' => filled($diskConfig['region'] ?? null),
+    ]);
+
+    $path = $request->file('image')->store('community', $disk);
 
     \App\Models\CommunityPost::create([
         'account_id' => $request->user()->account_id,

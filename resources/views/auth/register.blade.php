@@ -141,9 +141,9 @@
                    value="{{ old('phone_number') }}"
                    inputmode="tel"
                    maxlength="13"
-                   pattern="(?:[+]63[0-9]{10}|09[0-9]{8})"
-                   title="Use +63 followed by 10 digits (13 characters total), or 09 followed by 8 digits (10 digits total)."
-                   placeholder="+639XXXXXXXXX or 09XXXXXXXX"
+                   pattern="(?:[+]63[0-9]{10}|09[0-9]{9})"
+                   title="Use +63 followed by 10 digits, or 09 followed by 9 digits (11 digits total)."
+                   placeholder="+639XXXXXXXXX or 09XXXXXXXXX"
                    required
                    class="w-full h-8 px-3 bg-lfdl-white text-lfdl-black text-xs focus:outline-none">
         </div>

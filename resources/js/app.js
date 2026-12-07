@@ -269,7 +269,9 @@ document.addEventListener('DOMContentLoaded', function () {
             input.type = isHidden ? 'text' : 'password';
             toggle.setAttribute('aria-pressed', String(isHidden));
 
-            const passwordLabel = input.id === 'password_confirmation' || input.id === 'confirm_password'
+            const passwordLabel = input.id === 'password_confirmation'
+                || input.id === 'confirm_password'
+                || input.name === 'password_confirmation'
                 ? 'confirm password'
                 : 'password';
 

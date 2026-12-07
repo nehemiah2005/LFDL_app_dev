@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="m-0 bg-white text-black">
+<body x-data class="m-0 bg-white text-black">
 <div class="flex min-h-screen">
     <aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-lfdl-black text-lfdl-white">
         <a href="{{ route('admin.dashboard') }}" class="px-7 py-8 font-display text-xl leading-[0.82] tracking-tight">

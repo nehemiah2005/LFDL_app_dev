@@ -18,6 +18,13 @@
                     Signed in as
                 </p>
                 <p class="mt-1 break-all font-mono text-xs text-lfdl-white">{{ auth()->user()->email }}</p>
+                <form class="mt-4" action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit"
+                            class="inline-flex items-center justify-center border border-lfdl-white/70 px-4 py-2 font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-lfdl-white transition hover:bg-lfdl-white hover:text-lfdl-black">
+                        SIGN OUT
+                    </button>
+                </form>
             </div>
         </header>
 

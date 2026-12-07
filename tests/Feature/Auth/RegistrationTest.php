@@ -20,7 +20,7 @@ class RegistrationTest extends TestCase
             ->assertSee('8–16 characters')
             ->assertSee('data-eye-open', false)
             ->assertSee('id="password_confirmation"', false)
-            ->assertSee('pattern="(?:[+]63[0-9]{10}|09[0-9]{8})"', false)
+            ->assertSee('pattern="(?:[+]63[0-9]{10}|09[0-9]{9})"', false)
             ->assertSee('name="privacy_agreement" value="1"', false)
             ->assertSee('Data Privacy Agreement');
     }
@@ -65,7 +65,7 @@ class RegistrationTest extends TestCase
 
         Mail::shouldReceive('raw')->never();
 
-        $data = $this->registrationData('09123456789');
+        $data = $this->registrationData('0912345678');
         $data['password'] = 'password123';
         $data['password_confirmation'] = 'password123';
 
@@ -166,7 +166,7 @@ class RegistrationTest extends TestCase
         });
     }
 
-    private function registrationData(string $phoneNumber = '0912345678'): array
+    private function registrationData(string $phoneNumber = '09123456789'): array
     {
         return [
             'name' => 'Test User',

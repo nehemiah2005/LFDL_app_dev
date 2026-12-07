@@ -46,7 +46,7 @@ class RegisteredUserController extends Controller
             'barangay' => ['required', 'string', 'max:100'],
             'street' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:150', 'unique:account,email'],
-            'phone_number' => ['required', 'string', 'regex:/^(?:\+63[0-9]{10}|09[0-9]{8})$/'],
+            'phone_number' => ['required', 'string', 'regex:/^(?:\+63[0-9]{10}|09[0-9]{9})$/'],
             'password' => [
                 'required',
                 'string',
@@ -60,7 +60,7 @@ class RegisteredUserController extends Controller
             ],
             'privacy_agreement' => ['accepted'],
         ], [
-            'phone_number.regex' => 'Use +63 followed by 10 digits or 09 followed by 8 digits.',
+            'phone_number.regex' => 'Use +63 followed by 10 digits or 09 followed by 9 digits.',
             'password.min' => 'The password must be between 8 and 16 characters.',
             'password.max' => 'The password must be between 8 and 16 characters.',
             'password.regex' => 'Include at least one uppercase letter, lowercase letter, number, and special character.',

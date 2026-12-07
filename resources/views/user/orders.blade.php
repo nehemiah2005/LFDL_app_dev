@@ -15,13 +15,6 @@
                 </p>
             </div>
 
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit"
-                        class="px-4 py-2 border border-lfdl-white/70 text-[11px] font-bold tracking-[0.14em] uppercase text-lfdl-white hover:bg-lfdl-white hover:text-lfdl-black transition cursor-pointer">
-                    SIGN OUT
-                </button>
-            </form>
         </div>
 
         @if($orders->isEmpty())
